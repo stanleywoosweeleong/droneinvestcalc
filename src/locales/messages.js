@@ -1,5 +1,9 @@
 // Reviewed source strings; model values and user-entered text are never translated.
 export const messages = {
+  "Close": {
+    "zh": "关闭",
+    "ms": "Tutup"
+  },
   "Share app": {
     "zh": "分享应用",
     "ms": "Kongsi aplikasi"
