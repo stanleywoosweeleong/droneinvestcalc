@@ -25,7 +25,9 @@
 .share-dialog .dialog-actions{justify-content:center}
 @media(max-width:760px){.top-actions .share-button{margin-right:6px}.top-actions .share-button .icon{display:inline-block;width:20px;height:20px}.top-actions .share-button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 .share-dialog{position:relative}
-.share-dialog h2{padding:0 36px}
-.dialog-close{position:absolute;top:12px;right:12px;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer}
-.dialog-close:hover,.dialog-close:focus-visible{background:var(--bg);color:var(--ink)}
-.dialog-close svg{width:22px;height:22px}
+.share-dialog h2{padding:0 34px;margin-bottom:14px;outline:none}
+.dialog-close{position:absolute;top:10px;right:10px;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:var(--bg);color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dialog-close::after{content:"";position:absolute;inset:-4px}
+.dialog-close:hover{background:var(--line);color:var(--ink)}
+.dialog-close:focus-visible{outline-offset:1px}
+.dialog-close svg{width:18px;height:18px}
