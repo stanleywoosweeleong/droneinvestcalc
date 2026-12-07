@@ -1,5 +1,45 @@
 // Reviewed source strings; model values and user-entered text are never translated.
 export const messages = {
+  "Share app": {
+    "zh": "分享应用",
+    "ms": "Kongsi aplikasi"
+  },
+  "Share DroneInvest": {
+    "zh": "分享 DroneInvest",
+    "ms": "Kongsi DroneInvest"
+  },
+  "Scan the QR code to open the calculator on another phone, or send the link.": {
+    "zh": "扫描二维码即可在另一部手机上打开计算器，或直接发送链接。",
+    "ms": "Imbas kod QR untuk membuka kalkulator pada telefon lain, atau hantar pautan."
+  },
+  "QR code for the DroneInvest link": {
+    "zh": "DroneInvest 链接二维码",
+    "ms": "Kod QR untuk pautan DroneInvest"
+  },
+  "Share via WhatsApp": {
+    "zh": "通过 WhatsApp 分享",
+    "ms": "Kongsi melalui WhatsApp"
+  },
+  "Copy link": {
+    "zh": "复制链接",
+    "ms": "Salin pautan"
+  },
+  "Only the app link is shared. Your plans stay on this device.": {
+    "zh": "仅分享应用链接，您的方案仍保存在此设备。",
+    "ms": "Hanya pautan aplikasi dikongsi. Pelan anda kekal pada peranti ini."
+  },
+  "Link copied to clipboard.": {
+    "zh": "链接已复制到剪贴板。",
+    "ms": "Pautan disalin ke papan keratan."
+  },
+  "Could not copy. Press and hold the link to copy it.": {
+    "zh": "无法复制。请长按链接进行复制。",
+    "ms": "Tidak dapat menyalin. Tekan dan tahan pautan untuk menyalinnya."
+  },
+  "Try DroneInvest, the drone spraying investment calculator:": {
+    "zh": "试试 DroneInvest 无人机喷洒投资计算器：",
+    "ms": "Cuba DroneInvest, kalkulator pelaburan penyemburan dron:"
+  },
   "Calculator": {
     "zh": "计算器",
     "ms": "Kalkulator"

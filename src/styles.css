@@ -11,3 +11,16 @@
 
 /* Installed window modes must never advertise installation, even before JS runs. */
 @media (display-mode: standalone), (display-mode: minimal-ui), (display-mode: window-controls-overlay), (display-mode: fullscreen){#pwa-install{display:none!important}}
+.top-actions .share-button{margin-right:8px}
+.share-dialog{text-align:center}
+.share-qr-frame{display:inline-block;padding:10px;background:#fff;border:1px solid var(--line);border-radius:12px;margin:6px auto 4px}
+.share-qr{display:block;width:220px;height:220px;max-width:62vw;max-height:62vw}
+.share-url{word-break:break-all;font-size:.82rem}
+.share-url a{color:inherit}
+.share-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0 6px}
+.share-actions .button{display:inline-flex;align-items:center;gap:8px;text-decoration:none;min-height:44px}
+.share-actions .icon{width:18px;height:18px}
+.button.whatsapp{background:#1f8f4e;color:#fff;border-color:#1f8f4e}
+.button.whatsapp:hover{background:#18763f}
+.share-dialog .dialog-actions{justify-content:center}
+@media(max-width:760px){.top-actions .share-button{margin-right:6px}.top-actions .share-button .icon{display:inline-block;width:20px;height:20px}.top-actions .share-button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
