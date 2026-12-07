@@ -5,7 +5,7 @@ import {JSDOM} from 'jsdom';
 const dom=new JSDOM(readFileSync(new URL('../index.html',import.meta.url),'utf8'),{url:'https://example.test/droneinvestcalc/',pretendToBeVisual:true});
 for(const key of ['window','document','localStorage','MutationObserver','CustomEvent','Event'])globalThis[key]=dom.window[key];
 window.scrollTo=()=>{};window.HTMLDialogElement.prototype.showModal=function(){this.open=true;};
-let copied;Object.defineProperty(globalThis,'navigator',{value:{clipboard:{writeText:async v=>{copied=v;}}},configurable:true});
+let copied,clipboardWorks=true;Object.defineProperty(globalThis,'navigator',{value:{clipboard:{writeText:async v=>{if(!clipboardWorks)throw new Error('denied');copied=v;}}},configurable:true});
 await import('../src/app.js');
 const {setLanguage}=await import('../src/i18n.js');
 const tick=()=>new Promise(resolve=>setTimeout(resolve,10));
@@ -18,7 +18,10 @@ test('Share app opens a QR dialog with WhatsApp and copy-link actions',async()=>
  assert.match(wa.searchParams.get('text'),/https:\/\/example\.test\/droneinvestcalc\/$/);
  document.querySelector('[data-action=copy-link]').click();await tick();
  assert.equal(copied,'https://example.test/droneinvestcalc/');
- assert.equal(document.querySelector('#toast').textContent,'Link copied to clipboard.');
+ const copyButton=dialog.querySelector('[data-action=copy-link]');
+ assert.ok(copyButton.classList.contains('copied'),'feedback shows on the button, not behind the modal');
+ assert.equal(copyButton.querySelector('span').textContent,'Link copied');
+ assert.equal(document.querySelector('#share-live').textContent,'Link copied to clipboard.');
  const close=dialog.querySelector('form > .dialog-close');assert.ok(close,'close button sits at the top of the dialog');assert.equal(dialog.querySelector('form').firstElementChild,close);
  assert.equal(close.getAttribute('aria-label'),'Close');assert.equal(dialog.querySelector('.dialog-actions'),null);
  assert.ok(dialog.querySelector('h2').hasAttribute('autofocus'),'opening focuses the title, not the close button');
@@ -29,4 +32,16 @@ test('Share dialog and WhatsApp message follow the chosen language',async()=>{
  assert.equal(document.querySelector('#share-dialog h2').textContent,'Kongsi DroneInvest');
  assert.match(new URL(document.querySelector('.whatsapp').href).searchParams.get('text'),/^Cuba DroneInvest/);
  setLanguage('en');
+});
+test('Copy fallback runs inside the dialog, and a total failure highlights the link',async()=>{
+ clipboardWorks=false;let parent;document.execCommand=()=>{parent=document.querySelector('#share-dialog textarea')?.closest('dialog');return true;};
+ document.querySelector('[data-action=share]').click();await tick();
+ const dialog=document.querySelector('#share-dialog'),button=dialog.querySelector('[data-action=copy-link]');
+ assert.equal(button.classList.contains('copied'),false,'reopening resets the button');
+ button.click();await tick();
+ assert.equal(parent,dialog);assert.ok(button.classList.contains('copied'));assert.equal(dialog.querySelector('textarea'),null);
+ document.execCommand=()=>false;button.click();await tick();
+ assert.equal(dialog.querySelector('.share-note').textContent,'Could not copy. Press and hold the link to copy it.');
+ assert.equal(String(window.getSelection()),'https://example.test/droneinvestcalc/');assert.equal(button.classList.contains('copied'),false);
+ clipboardWorks=true;
 });
