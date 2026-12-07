@@ -15,6 +15,7 @@ A responsive, browser-local investment calculator for agricultural drone sprayin
 - Input verification checklist and explicit missing-data flags.
 - Multiple named plans saved in local storage; JSON import/export and monthly cash-flow CSV.
 - Printable investment report (use the browser's **Save as PDF** option).
+- **Share app** button: a QR code for the app link (works offline), plus Share via WhatsApp and Copy link. Only the link is shared; plans stay on the device. QR encoding uses the vendored MIT-licensed `qrcode-generator` by Kazuhiko Arase (`src/vendor/qrcode.js`).
 - Responsive layouts, accessible form labels, keyboard controls and print styles.
 
 ## Run and build

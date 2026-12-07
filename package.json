@@ -7,13 +7,14 @@
   "scripts": {
     "test": "node --test",
     "build": "node scripts/build.mjs",
-    "check": "node --check src/app.js && node --check src/model.js && node --check src/storage.js && node --check src/pwa.js && node --check sw.js && node --check src/i18n.js && node --check src/update-controller.js",
+    "check": "node --check src/app.js && node --check src/model.js && node --check src/storage.js && node --check src/pwa.js && node --check sw.js && node --check src/i18n.js && node --check src/update-controller.js && node --check src/share.js",
     "pretest": "npm run build"
   },
   "engines": {
     "node": ">=22"
   },
   "devDependencies": {
-    "jsdom": "^26.1.0"
+    "jsdom": "^26.1.0",
+    "jsqr": "^1.4.0"
   }
 }
