@@ -1,5 +1,9 @@
 // Reviewed source strings; model values and user-entered text are never translated.
 export const messages = {
+  "Link copied": {
+    "zh": "链接已复制",
+    "ms": "Pautan disalin"
+  },
   "Close": {
     "zh": "关闭",
     "ms": "Tutup"

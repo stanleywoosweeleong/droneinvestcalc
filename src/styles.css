@@ -31,3 +31,4 @@
 .dialog-close:hover{background:var(--line);color:var(--ink)}
 .dialog-close:focus-visible{outline-offset:1px}
 .dialog-close svg{width:18px;height:18px}
+.share-actions .button.copied{background:#28734e;border-color:#28734e;color:#fff}
