@@ -24,3 +24,8 @@
 .button.whatsapp:hover{background:#18763f}
 .share-dialog .dialog-actions{justify-content:center}
 @media(max-width:760px){.top-actions .share-button{margin-right:6px}.top-actions .share-button .icon{display:inline-block;width:20px;height:20px}.top-actions .share-button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+.share-dialog{position:relative}
+.share-dialog h2{padding:0 36px}
+.dialog-close{position:absolute;top:12px;right:12px;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer}
+.dialog-close:hover,.dialog-close:focus-visible{background:var(--bg);color:var(--ink)}
+.dialog-close svg{width:22px;height:22px}

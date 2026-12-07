@@ -19,6 +19,8 @@ test('Share app opens a QR dialog with WhatsApp and copy-link actions',async()=>
  document.querySelector('[data-action=copy-link]').click();await tick();
  assert.equal(copied,'https://example.test/droneinvestcalc/');
  assert.equal(document.querySelector('#toast').textContent,'Link copied to clipboard.');
+ const close=dialog.querySelector('form > .dialog-close');assert.ok(close,'close button sits at the top of the dialog');assert.equal(dialog.querySelector('form').firstElementChild,close);
+ assert.equal(close.getAttribute('aria-label'),'Close');assert.equal(dialog.querySelector('.dialog-actions'),null);
 });
 test('Share dialog and WhatsApp message follow the chosen language',async()=>{
  setLanguage('ms');await tick();
